@@ -49,7 +49,7 @@ Before a puzzle is kept it must pass every check (FablesCore's `choiceChecks` pl
 
 Each puzzle records its level, features and distractor types (`meta`), so difficulty can be tuned from real guesses later. The bank stores answers hidden under a salt, not in plain sight.
 
-`tools/build-bank.js` writes a year of daily puzzles (from Monday 2026-11-30). The publish workflow puts only puzzles through today on the site. Unlimited puzzles are made in the browser by the same generator.
+`tools/build-bank.js` writes a year of daily puzzles, from launch day, Saturday 2026-11-28. The publish workflow puts only puzzles through today on the site. Unlimited puzzles are made in the browser by the same generator.
 
 ## Working on it
 

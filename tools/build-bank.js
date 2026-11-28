@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Builds the EarFables daily bank: node tools/build-bank.js
 //
-// A year of daily puzzles from Monday 2026-11-30: each week climbs from level 1 on Monday to
-// level 6 on Saturday, and Sunday is the level 7 capstone. Every puzzle comes from gen/ear.js with
+// A year of daily puzzles from Saturday 2026-11-28, the launch day, through the Sunday 52 weeks
+// after the first full week: each week climbs from level 1 on Monday to level 6 on Saturday, and
+// Sunday is the level 7 capstone. Every puzzle comes from gen/ear.js with
 // its own seed and passes every check there before it is kept. Unlimited puzzles are not stored:
 // the game makes them on demand from the same generator, numbered U-1, U-2, … without end.
 //
@@ -15,8 +16,8 @@ const Fables = require('../fables-core/fables.js');
 const G = require('../gen/ear.js');
 
 const SEED = 'earfables-v1';
-const FIRST_MONDAY = '2026-11-30';
-const WEEKS = 52;
+const FIRST_DAY = '2026-11-28'; // launch day, a Saturday
+const LAST_DAY = '2027-11-28'; // a Sunday
 const ROOT = join(__dirname, '..');
 
 function daily(serial, date) {
@@ -31,13 +32,10 @@ function daily(serial, date) {
 
 function build() {
   const list = [];
-  for (let w = 0; w < WEEKS; w++) {
-    for (let d = 0; d < 7; d++) {
-      const serial = w * 7 + d + 1;
-      list.push(daily(serial, Fables.addDays(FIRST_MONDAY, w * 7 + d)));
-    }
+  for (let date = FIRST_DAY, serial = 1; Fables.dayNumber(date) <= Fables.dayNumber(LAST_DAY); date = Fables.addDays(date, 1), serial++) {
+    list.push(daily(serial, date));
   }
-  const bank = { game: 'EarFables', seed: SEED, generator: `gen/ear.js v${G.GEN_VERSION}`, firstDay: FIRST_MONDAY, daily: list, unlimited: [] };
+  const bank = { game: 'EarFables', seed: SEED, generator: `gen/ear.js v${G.GEN_VERSION}`, firstDay: FIRST_DAY, daily: list, unlimited: [] };
   const versioned = Fables.versionPuzzles(bank, committedBank());
   Fables.assertBank(versioned);
   return versioned;
@@ -54,7 +52,7 @@ function committedBank() {
   }
 }
 
-module.exports = { build, committedBank, SEED, FIRST_MONDAY };
+module.exports = { build, committedBank, SEED, FIRST_DAY };
 
 if (require.main === module) {
   const bank = build();
