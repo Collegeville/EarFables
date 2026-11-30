@@ -4,7 +4,7 @@ Hear the tune, find the score. A daily puzzle that joins what you hear to what i
 
 Play it at **https://collegeville.github.io/EarFables/**.
 
-> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play EarFables](https://collegeville.github.io/EarFables/) and leave the puzzle files alone until you've played.
+> **Spoiler notice:** the puzzles and their answers are open content, and you're welcome to browse them. Reading ahead will spoil your own fun, so play first: [play EarFables](https://collegeville.github.io/EarFables/).
 
 ## How to play
 
