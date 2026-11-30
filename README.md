@@ -4,6 +4,8 @@ Hear the tune, find the score. A daily puzzle that joins what you hear to what i
 
 Play it at **https://collegeville.github.io/EarFables/**.
 
+> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play EarFables](https://collegeville.github.io/EarFables/) and leave the puzzle files alone until you've played.
+
 ## How to play
 
 1. Press **Play**. A short orientation (a chord, or just the home note) and a one-bar count-in come first, then a melody of four to eight bars.
