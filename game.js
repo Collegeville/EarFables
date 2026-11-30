@@ -27,6 +27,7 @@
       url: 'https://collegeville.github.io/EarFables/',
       version: window.EARFABLES_BANK.version, // stamped by the publish; none when opened from disk
       levelLabels: G.LEVEL_NAMES,
+      conceptLabels: G.CONCEPT_LABELS, // Skills in Stats
       help: `
         <h2>How to play</h2>
         <p>Press <strong>Play</strong> to hear a short melody. Below it are a few scores. One of them is the melody you heard; each of the others changes one thing. Choose the score that matches and press <strong>Check</strong>.</p>
@@ -58,6 +59,9 @@
     },
 
     bank: window.EARFABLES_BANK,
+
+    // Skills in Stats: each puzzle's most distinctive feature (gen).
+    conceptOf: G.conceptOf,
 
     unlimitedGenerator: {
       levels: [1, 2, 3, 4, 5, 6, 7],
